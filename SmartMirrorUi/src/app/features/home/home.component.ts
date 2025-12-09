@@ -1,10 +1,12 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router'; 
+
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule], // Add RouterModule here
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -51,8 +53,10 @@ export class HomeComponent implements OnInit, OnDestroy {
     this.showMainUI = false;
   }
 
+  // Keep these functions if you want to do something before navigating
   openHeartRate() {
     console.log('Opening Heart Rate & Blood Pressure Monitor');
+    // You can add logic here before navigation
   }
 
   openTemperature() {
